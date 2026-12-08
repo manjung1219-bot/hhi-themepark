@@ -261,6 +261,10 @@ body.tiny #prompt{bottom:6px}
 #fsHelp ol{margin:8px 0 12px;padding-left:20px}
 #fsHelp b{color:#ffd76a}
 html,body{-webkit-text-size-adjust:100%!important;text-size-adjust:100%!important}
+#hudL{left:calc(env(safe-area-inset-left,0px)*.45 + 12px)!important}
+#joy{left:calc(env(safe-area-inset-left,0px)*.45 + 14px)!important}
+#hudR{right:calc(env(safe-area-inset-right,0px)*.45 + 10px)!important}
+#btns{right:calc(env(safe-area-inset-right,0px)*.45 + 4px)!important}
 @media (max-height:500px){#dText{font-size:14px!important;line-height:1.6!important;min-height:0!important}#dName{font-size:12px!important}#dlg{width:min(640px,calc(100vw - 200px))!important}}
 /* ---- 폰 UI 정리 ---- */
 #rbtn{grid-auto-flow:column!important;gap:8px}
@@ -280,7 +284,7 @@ html,body{-webkit-text-size-adjust:100%!important;text-size-adjust:100%!importan
 .tag{font-size:12px!important}
 #dText{font-size:15px!important;line-height:1.7!important}
 #start h1{font-size:clamp(28px,5vw,44px)!important}
-@media (max-height:500px){#joy{left:calc(env(safe-area-inset-left) + 18px)!important}#hudL{gap:5px}}
+@media (max-height:500px){#hudL{gap:5px}}
 #help .win{width:min(640px,100%);max-height:calc(100vh - 12px);display:flex;flex-direction:column}#help .wb{overflow:auto;-webkit-overflow-scrolling:touch}
 body.tiny .hk{padding:4px 8px}body.tiny .hb{width:30px;height:30px;font-size:14px}body.tiny .hk b{font-size:12px}body.tiny .hk small{font-size:10px}body.tiny .hgrid{gap:5px 8px}body.tiny #help .wh{padding-top:2px;padding-bottom:2px}body.tiny .htip{font-size:11px;padding:5px 8px;margin-top:6px}
 .hgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px}
@@ -1289,7 +1293,7 @@ $('bFS').onclick=e=>{e.stopPropagation();goFS(!isFS())};
 addEventListener('keydown',e=>{if((e.key==='f'||e.key==='F')&&$('start').classList.contains('hide')&&!e.repeat)goFS(!isFS())});$('start').addEventListener('click',startGame);
 $('btnReset').onclick=e=>{e.stopPropagation();S=fresh();save();location.reload()};$('certAgain').onclick=()=>{S=fresh();save();location.reload()};
 /* QR */
-const DEFAULT_URL='https://manjung1219-bot.github.io/hhi-themepark/';const APPV='2026.12.08-5';(function(){const e=document.getElementById('appv');if(e)e.textContent='버전 '+APPV})();
+const DEFAULT_URL='https://manjung1219-bot.github.io/hhi-themepark/';const APPV='2026.12.08-6';(function(){const e=document.getElementById('appv');if(e)e.textContent='버전 '+APPV})();
 function makeQR(u){const box2=$('qrBox');box2.innerHTML='';if(!u){box2.innerHTML='<span class="muted">아래 칸에 게임 링크를 넣어주세요</span>';return}if(window.QRCode){new QRCode(box2,{text:u,width:220,height:220,correctLevel:QRCode.CorrectLevel.M})}else box2.innerHTML='<span class="muted">QR 라이브러리를 불러오지 못했어요</span>'}
 $('bQR').onclick=()=>{hide('pm');const inp2=$('qrUrl');if(!inp2.value){let u=DEFAULT_URL;try{const s=localStorage.getItem(KEY+'-url');if(s&&!/claude\.ai/.test(s))u=s}catch(e){}inp2.value=u}makeQR(inp2.value.trim());show('qr')};
 $('qrUrl').addEventListener('input',e=>{const v=e.target.value.trim();makeQR(v);try{localStorage.setItem(KEY+'-url',v)}catch(e){}});
@@ -1518,8 +1522,6 @@ drawHearts();hudRes();clock();camera.position.set(0,30,110);requestAnimationFram
 </script>
 
 <style>
-#hudL,#joy{margin-left:env(safe-area-inset-left,0px)}#hudR,#btns{margin-right:env(safe-area-inset-right,0px)}
-#hudL,#hudR{margin-top:env(safe-area-inset-top,0px)}#joy,#btns{margin-bottom:env(safe-area-inset-bottom,0px)}
 body.app #bFS,body.app #btnFSStart{display:none!important}
 </style>
 <script>
