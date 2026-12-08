@@ -260,6 +260,8 @@ body.tiny #prompt{bottom:6px}
 #fsHelp .in{background:rgba(8,14,24,.96);padding:16px 18px;border-radius:14px;box-shadow:0 0 0 2px rgba(255,255,255,.5);max-width:min(560px,92vw);text-align:left;line-height:1.55;font-size:14px}
 #fsHelp ol{margin:8px 0 12px;padding-left:20px}
 #fsHelp b{color:#ffd76a}
+html,body{-webkit-text-size-adjust:100%!important;text-size-adjust:100%!important}
+@media (max-height:500px){#dText{font-size:14px!important;line-height:1.6!important;min-height:0!important}#dName{font-size:12px!important}#dlg{width:min(640px,calc(100vw - 200px))!important}}
 /* ---- 폰 UI 정리 ---- */
 #rbtn{grid-auto-flow:column!important;gap:8px}
 #hudR{gap:12px}
@@ -332,9 +334,9 @@ body.tiny #mg{place-items:start center;padding-top:4px}body.tiny #mg .goal{font-
   <div class="sub">나현중의 직무 모험</div>
   <h1 class="serif">현대중공업 기술본부<br>테마파크</h1>
   <div class="press">— 화면을 터치해서 시작 —</div>
-  <div id="startMsg"></div>
+  <div id="startMsg"></div><div style="margin-top:6px;font-size:11px;opacity:.6" id="appv"></div>
   <div class="row" style="justify-content:center"><button class="btn sec" id="btnReset">처음부터</button><button class="btn" id="btnStart" style="min-width:170px">모험 시작</button></div><div class="row" style="justify-content:center;margin-top:8px"><button class="btn sec" id="btnFSStart">⛶ 전체화면으로 시작</button></div>
-  <div class="keys">왼쪽 조이스틱 이동 · 화면 드래그로 시점 회전 · A 말하기/조사 · 빈 곳에서 A 자전거 타기·내리기 · B 꾹 누르면 달리기 · X 점프(공중에서 꾹 = 활공) · Y 공격<br>PC: WASD 이동 · 마우스 드래그 시점 · Shift 달리기 · Space 점프/활공 · E 말하기·자전거 · R 자전거 · J 공격 · Tab 메뉴 · M 지도 · F 전체화면</div>
+  <div class="keys">왼쪽 조이스틱 이동 · 화면 드래그로 시점 회전 · A 말하기/조사 · 빈 곳에서 A 자전거 타기·내리기 · B 꾹 누르면 달리기 · X 점프(공중에서 꾹 = 활공) · Y 스패너 회전<br>PC: WASD 이동 · 마우스 드래그 시점 · Shift 달리기 · Space 점프/활공 · E 말하기·자전거 · R 자전거 · J 공격 · Tab 메뉴 · M 지도 · F 전체화면</div>
 </div></div>
 <div class="ov hide" id="rot"><div class="in"><div class="ph"></div><b style="font-size:16px">휴대폰을 가로로 돌려주세요</b><span style="color:#c8ced4;font-size:12px">이 게임은 가로 화면에 맞춰져 있어요</span><button class="btn sec" id="rotSkip">그대로 할게요</button></div></div>
 <div class="ov hide" id="help"><div class="win"><div class="wh"><h2 class="serif">조작 방법</h2><button class="x" data-close="help" aria-label="닫기">✕</button></div><div class="wb">
@@ -1287,9 +1289,9 @@ $('bFS').onclick=e=>{e.stopPropagation();goFS(!isFS())};
 addEventListener('keydown',e=>{if((e.key==='f'||e.key==='F')&&$('start').classList.contains('hide')&&!e.repeat)goFS(!isFS())});$('start').addEventListener('click',startGame);
 $('btnReset').onclick=e=>{e.stopPropagation();S=fresh();save();location.reload()};$('certAgain').onclick=()=>{S=fresh();save();location.reload()};
 /* QR */
-const DEFAULT_URL=/^https?:/.test(location.href)&&!/claude/.test(location.host)?location.origin+location.pathname:'https://claude.ai/artifact/AU1nRoFtVdMLfEnbdTynqt';
+const DEFAULT_URL='https://manjung1219-bot.github.io/hhi-themepark/';const APPV='2026.12.08-5';(function(){const e=document.getElementById('appv');if(e)e.textContent='버전 '+APPV})();
 function makeQR(u){const box2=$('qrBox');box2.innerHTML='';if(!u){box2.innerHTML='<span class="muted">아래 칸에 게임 링크를 넣어주세요</span>';return}if(window.QRCode){new QRCode(box2,{text:u,width:220,height:220,correctLevel:QRCode.CorrectLevel.M})}else box2.innerHTML='<span class="muted">QR 라이브러리를 불러오지 못했어요</span>'}
-$('bQR').onclick=()=>{hide('pm');const inp2=$('qrUrl');if(!inp2.value){let u=DEFAULT_URL;try{const s=localStorage.getItem(KEY+'-url');if(s)u=s}catch(e){}inp2.value=u}makeQR(inp2.value.trim());show('qr')};
+$('bQR').onclick=()=>{hide('pm');const inp2=$('qrUrl');if(!inp2.value){let u=DEFAULT_URL;try{const s=localStorage.getItem(KEY+'-url');if(s&&!/claude\.ai/.test(s))u=s}catch(e){}inp2.value=u}makeQR(inp2.value.trim());show('qr')};
 $('qrUrl').addEventListener('input',e=>{const v=e.target.value.trim();makeQR(v);try{localStorage.setItem(KEY+'-url',v)}catch(e){}});
 
 /* ================== 미니게임: 아케이드 프레임 ================== */
@@ -1524,7 +1526,7 @@ body.app #bFS,body.app #btnFSStart{display:none!important}
 (function(){
  var app=(window.matchMedia&&(matchMedia('(display-mode: fullscreen)').matches||matchMedia('(display-mode: standalone)').matches))||navigator.standalone===true;
  if(app)document.body.classList.add('app');
- if('serviceWorker' in navigator&&/^https?:/.test(location.href))addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){})});
+ if('serviceWorker' in navigator&&/^https?:/.test(location.href))addEventListener('load',function(){navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(function(r){r.update();document.addEventListener('visibilitychange',function(){if(!document.hidden)r.update()})}).catch(function(){});var had=!!navigator.serviceWorker.controller,done=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(had&&!done){done=true;location.reload()}})});
 })();
 </script>
 </body>
