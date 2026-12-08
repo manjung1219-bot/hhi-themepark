@@ -260,6 +260,25 @@ body.tiny #prompt{bottom:6px}
 #fsHelp .in{background:rgba(8,14,24,.96);padding:16px 18px;border-radius:14px;box-shadow:0 0 0 2px rgba(255,255,255,.5);max-width:min(560px,92vw);text-align:left;line-height:1.55;font-size:14px}
 #fsHelp ol{margin:8px 0 12px;padding-left:20px}
 #fsHelp b{color:#ffd76a}
+/* ---- 폰 UI 정리 ---- */
+#rbtn{grid-auto-flow:column!important;gap:8px}
+#hudR{gap:12px}
+.rb{width:46px;height:46px}
+.rb small{font-size:11px!important;font-weight:700;margin-top:0;letter-spacing:-.3px}
+.rb svg{width:18px;height:18px}
+#clock{font-size:12px!important}
+#btns{right:calc(env(safe-area-inset-right) + 6px)!important;bottom:calc(env(safe-area-inset-bottom) + 8px)!important}
+.cb b{font-size:20px}
+.cb span{font-size:11px!important;font-weight:700}
+#res{font-size:13px!important}
+#qtr{font-size:13px!important}#qtr b{font-size:12px!important}
+#region .t{font-size:clamp(20px,3.4vw,30px)!important;letter-spacing:3px}
+#region small{font-size:11px!important;letter-spacing:5px}
+#prompt{font-size:14px!important}#prompt small{font-size:12px!important}
+.tag{font-size:12px!important}
+#dText{font-size:15px!important;line-height:1.7!important}
+#start h1{font-size:clamp(28px,5vw,44px)!important}
+@media (max-height:500px){#joy{left:calc(env(safe-area-inset-left) + 18px)!important}#hudL{gap:5px}}
 #help .win{width:min(640px,100%);max-height:calc(100vh - 12px);display:flex;flex-direction:column}#help .wb{overflow:auto;-webkit-overflow-scrolling:touch}
 body.tiny .hk{padding:4px 8px}body.tiny .hb{width:30px;height:30px;font-size:14px}body.tiny .hk b{font-size:12px}body.tiny .hk small{font-size:10px}body.tiny .hgrid{gap:5px 8px}body.tiny #help .wh{padding-top:2px;padding-bottom:2px}body.tiny .htip{font-size:11px;padding:5px 8px;margin-top:6px}
 .hgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px}
@@ -1208,7 +1227,7 @@ if(ending>0){ending-=dt;SHIP.position.x+=dt*(ending>12?0:3.2);SHIP.rotation.z=Ma
  // 빛기둥
  const nx=NPCS.find(n=>S.q[n.id]!=='done');const tg=nx?[nx.px,nx.pz]:(!S.launched?(S.gate?[84,-14.5]:[78,-5]):null);
  if(tg&&!DQ&&ending<=0){BEAM.visible=true;const gy=H(tg[0],tg[1]);BEAM.position.set(tg[0],gy,tg[1]);const U=BEAM.userData;U.outer.material.opacity=.13+.06*Math.sin(t*3);U.core.material.opacity=.38+.12*Math.sin(t*5);
-  U.rings.forEach((r,i)=>{const k=(t*.45+i/3)%1;r.position.y=.3+k*9;r.scale.setScalar(1-k*.45);r.material.opacity=.85*(1-k)});U.num.position.y=4.6+Math.sin(t*2.5)*.25;U.setNum(nx?String(NPCS.indexOf(nx)+1):'⚑')}else BEAM.visible=false;
+  U.rings.forEach((r,i)=>{const k=(t*.45+i/3)%1;r.position.y=.3+k*9;r.scale.setScalar(1-k*.45);r.material.opacity=.85*(1-k)});U.num.position.y=4.6+Math.sin(t*2.5)*.25;U.num.visible=Math.hypot(tg[0]-P.x,tg[1]-P.z)>9;U.setNum(nx?String(NPCS.indexOf(nx)+1):'⚑')}else BEAM.visible=false;
  {const U=NAV.userData;const dx=tg?tg[0]-P.x:0,dz=tg?tg[1]-P.z:0,d=Math.hypot(dx,dz);
   if(tg&&!DQ&&!paused&&ending<=0&&d>3.5){NAV.visible=true;const a=Math.atan2(dx,dz),sx=Math.sin(a),sz=Math.cos(a);NAV.position.set(P.x,0,P.z);
    const r0=P.ride?1.9:1.45;U.big.position.set(sx*r0,GH(P.x+sx*r0,P.z+sz*r0)+.12,sz*r0);U.big.rotation.y=a;U.big.scale.setScalar(.75+.06*Math.sin(t*6));
